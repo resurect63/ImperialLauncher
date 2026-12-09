@@ -4,408 +4,690 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090d">
-<title>Imperial Launcher — Minecraft, Reimagined</title>
-<meta name="description" content="Discover Imperial Launcher. A clean and modern way to launch Minecraft.">
+<meta name="theme-color" content="#090909">
+
+<title>Imperial Launcher — A New Era</title>
+<meta name="description" content="Imperial Launcher. A modern Minecraft experience.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg:#08090d;
-  --panel:#101219;
-  --panel2:#151821;
-  --text:#f4f5f8;
-  --muted:#9296a5;
-  --accent:#9b7bff;
-  --accent2:#7050e8;
-  --border:rgba(255,255,255,.09);
+:root{
+ --bg:#090909;
+ --panel:#111111;
+ --panel2:#181818;
+ --text:#ffffff;
+ --muted:#a1a1a1;
+ --orange:#ff7900;
+ --orange2:#ffae42;
+ --border:rgba(255,255,255,.09);
+ --gradient:linear-gradient(110deg,#ffb347,#ff7900,#e94c00);
 }
-*{box-sizing:border-box}
+
+*{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:"DM Sans",Arial,sans-serif;
-  overflow-x:hidden;
+ background:var(--bg);
+ color:var(--text);
+ font-family:"DM Sans",sans-serif;
+ overflow-x:hidden;
 }
-a{color:inherit;text-decoration:none}
-button{font:inherit}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
 .container{width:min(1160px,calc(100% - 44px));margin:auto}
-.glow{
-  position:absolute;width:650px;height:500px;top:-180px;left:50%;
-  transform:translateX(-50%);
-  background:radial-gradient(ellipse,rgba(125,88,255,.18),transparent 68%);
-  pointer-events:none;z-index:-1;
+
+.gradient-text{
+ background:linear-gradient(100deg,#fff 5%,#ffb66c 48%,#ff6a00);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
 }
 
-/* NAV */
+.glow{
+ position:absolute;
+ width:700px;height:500px;
+ top:-190px;left:50%;
+ transform:translateX(-50%);
+ background:radial-gradient(ellipse,rgba(255,112,0,.19),transparent 70%);
+ pointer-events:none;z-index:-1;
+}
+
+/* NAVIGATION */
+
 header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(8,9,13,.78);
-  backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:100;
+ background:rgba(9,9,9,.82);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid var(--border);
 }
 .nav{
-  height:76px;display:flex;align-items:center;
-  justify-content:space-between;gap:25px;
+ height:76px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ gap:25px;
 }
-.logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:2px}
+.logo{
+ display:flex;align-items:center;gap:11px;
+ font-size:15px;font-weight:800;
+ letter-spacing:2px;
+}
 .logo-mark{
-  width:34px;height:34px;border-radius:11px;
-  display:grid;place-items:center;
-  color:white;font-size:19px;
-  background:linear-gradient(140deg,#b49aff,#6542dc);
-  box-shadow:0 0 25px #7955dd55;
+ width:35px;height:35px;
+ display:grid;place-items:center;
+ border-radius:9px;
+ background:var(--gradient);
+ color:white;font-size:17px;
+ box-shadow:0 0 25px #ff790044;
 }
 .nav-links{display:flex;align-items:center;gap:32px}
-.nav-links a{font-size:13px;color:#a9abba;transition:.2s}
-.nav-links a:hover{color:white}
-.nav-actions{display:flex;align-items:center;gap:12px}
+.nav-links a{
+ color:#a5a5a5;font-size:13px;
+ transition:.2s;
+}
+.nav-links a:hover{color:#ff9b43}
+
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  gap:9px;padding:12px 19px;border-radius:9px;
-  font-size:13px;font-weight:700;transition:.25s;
-  border:1px solid var(--border);cursor:pointer;
+ display:inline-flex;
+ justify-content:center;align-items:center;
+ gap:9px;
+ padding:13px 20px;
+ border-radius:8px;
+ font-size:13px;font-weight:700;
+ border:1px solid var(--border);
+ transition:.25s;
+ cursor:pointer;
 }
 .btn-primary{
-  color:white;border:1px solid #a68cff;
-  background:linear-gradient(135deg,#a68cff,#7450e5);
-  box-shadow:0 8px 30px #8057ed35;
+ background:var(--gradient);
+ color:white;
+ border-color:#ff9a42;
+ box-shadow:0 8px 30px #ff790033;
 }
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px #8057ed55}
+.btn-primary:hover{
+ transform:translateY(-3px);
+ box-shadow:0 10px 40px #ff790066;
+}
 .btn-secondary{background:#ffffff08}
-.btn-secondary:hover{background:#ffffff13}
-.menu-btn{display:none;background:none;border:0;color:white;font-size:24px}
+.btn-secondary:hover{background:#ffffff15}
+.menu-btn{
+ display:none;background:none;border:0;
+ color:white;font-size:23px;cursor:pointer;
+}
 
 /* HERO */
+
 .hero{
-  min-height:650px;position:relative;
-  display:flex;align-items:center;text-align:center;
-  padding:90px 0 55px;
+ min-height:650px;
+ display:flex;align-items:center;
+ text-align:center;
+ padding:90px 0 65px;
+ position:relative;
 }
-.hero-content{max-width:850px;margin:auto}
+.hero-content{max-width:870px;margin:auto}
 .eyebrow{
-  display:inline-flex;align-items:center;gap:9px;
-  padding:8px 13px;border:1px solid #9b7bff40;
-  background:#9b7bff0c;border-radius:30px;
-  color:#c7b8ff;font-size:11px;font-weight:700;
-  letter-spacing:1.4px;text-transform:uppercase;
+ display:inline-flex;align-items:center;gap:9px;
+ padding:9px 14px;
+ border:1px solid #ff790044;
+ background:#ff790012;
+ border-radius:30px;
+ color:#ffb36b;
+ font-size:10px;font-weight:800;
+ letter-spacing:1.8px;
 }
-.dot{width:7px;height:7px;border-radius:50%;background:#a98dff;box-shadow:0 0 12px #a98dff}
+.dot{
+ width:7px;height:7px;
+ border-radius:50%;
+ background:#ff8a00;
+ box-shadow:0 0 12px #ff7900;
+}
 h1{
-  font-size:clamp(48px,8vw,86px);
-  line-height:1.02;letter-spacing:-5px;
-  margin:27px 0 20px;font-weight:800;
-}
-.gradient-text{
-  background:linear-gradient(100deg,#fff 10%,#bca9ff 55%,#8968ff);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+ font-size:clamp(48px,8vw,88px);
+ line-height:1.03;
+ letter-spacing:-5px;
+ margin:28px 0 23px;
+ font-weight:800;
 }
 .hero p{
-  max-width:590px;margin:0 auto;color:var(--muted);
-  font-size:16px;line-height:1.8;
+ max-width:600px;
+ margin:auto;
+ color:var(--muted);
+ font-size:16px;
+ line-height:1.9;
 }
-.hero-buttons{display:flex;justify-content:center;gap:13px;margin-top:32px;flex-wrap:wrap}
-.hero-note{margin-top:19px;color:#686d7c;font-size:11px}
+.hero-buttons{
+ display:flex;justify-content:center;
+ gap:13px;flex-wrap:wrap;
+ margin-top:33px;
+}
+.hero-note{
+ margin-top:20px;
+ font-size:10px;
+ color:#747474;
+ letter-spacing:1px;
+}
 
-/* APP PREVIEW */
-.preview-wrap{padding:30px 0 100px;perspective:1200px}
-.app-window{
-  max-width:940px;margin:auto;border:1px solid #ffffff20;
-  background:#11131a;border-radius:15px;overflow:hidden;
-  box-shadow:0 35px 100px #000b,0 0 90px #8158ed12;
-  transform:rotateX(2deg);
+/* HERO IMAGE */
+
+.hero-image{
+ width:min(950px,100%);
+ height:390px;
+ margin:75px auto 0;
+ position:relative;
+ border:1px solid #ff790033;
+ border-radius:16px;
+ overflow:hidden;
+ background:
+ linear-gradient(0deg,#090909 0%,transparent 80%),
+ linear-gradient(90deg,#09090955,transparent),
+ url("https://images3.alphacoders.com/138/1385345.png")
+ center/cover no-repeat;
+ box-shadow:0 35px 100px #000b,0 0 65px #ff790018;
 }
-.window-bar{
-  height:48px;background:#171922;border-bottom:1px solid var(--border);
-  display:flex;align-items:center;padding:0 17px;gap:8px;
+.hero-image-label{
+ position:absolute;bottom:25px;left:28px;
+ font-size:11px;letter-spacing:2px;
+ color:#ffffffb0;
 }
-.window-dot{width:9px;height:9px;border-radius:50%;background:#555968}
-.window-title{margin:auto;font-size:10px;color:#777d8d;letter-spacing:1px}
-.app-body{display:grid;grid-template-columns:190px 1fr;min-height:365px}
-.sidebar{padding:22px 14px;border-right:1px solid var(--border);background:#0d0f15}
-.side-logo{font-size:12px;font-weight:800;letter-spacing:2px;margin:0 0 30px 8px}
-.side-item{
-  padding:11px 12px;border-radius:7px;color:#858a99;
-  font-size:11px;margin:4px 0;
-}
-.side-item.active{background:#9b7bff20;color:#c5b5ff}
-.main-preview{padding:28px}
-.preview-heading{display:flex;justify-content:space-between;align-items:center}
-.preview-heading h3{margin:0;font-size:20px}
-.preview-label{font-size:10px;color:#8f93a3}
-.game-card{
-  margin-top:23px;border:1px solid var(--border);border-radius:11px;
-  min-height:190px;padding:23px;position:relative;overflow:hidden;
-  background:linear-gradient(110deg,#252038,#171923 70%);
-}
-.game-card:after{
-  content:"✦";position:absolute;right:35px;top:15px;
-  font-size:130px;color:#b29aff12;
-}
-.game-tag{font-size:9px;color:#c0afff;letter-spacing:2px}
-.game-card h2{font-size:27px;margin:14px 0 6px}
-.game-card p{font-size:10px;color:#a4a6b3;margin:0}
-.play-button{
-  margin-top:20px;display:inline-flex;padding:10px 24px;
-  border-radius:6px;background:#9271fa;color:white;
-  font-size:10px;font-weight:800;
-}
-.preview-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.stat{
-  padding:15px;border:1px solid var(--border);
-  border-radius:8px;background:#171922;
-}
-.stat small{display:block;color:#777d8d;font-size:9px}
-.stat strong{display:block;margin-top:7px;font-size:14px}
 
 /* SECTIONS */
-.section{padding:95px 0}
-.section-head{text-align:center;max-width:650px;margin:0 auto 48px}
-.kicker{color:#ae98ff;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-.section h2{font-size:clamp(32px,5vw,49px);letter-spacing:-2px;margin:14px 0}
-.section-head p{color:var(--muted);font-size:14px;line-height:1.8}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+.section{padding:100px 0}
+.section-head{
+ max-width:650px;text-align:center;
+ margin:0 auto 50px;
+}
+.kicker{
+ color:#ff9d42;
+ font-size:11px;font-weight:800;
+ letter-spacing:2px;
+ text-transform:uppercase;
+}
+.section h2{
+ font-size:clamp(32px,5vw,51px);
+ letter-spacing:-2px;
+ margin:15px 0;
+}
+.section-head p{
+ color:var(--muted);
+ font-size:14px;line-height:1.9;
+}
+
+/* FEATURES */
+
+.features{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;
+}
 .feature{
-  padding:27px;border:1px solid var(--border);
-  border-radius:13px;background:linear-gradient(145deg,#141620,#0e1016);
-  transition:.3s;
+ padding:29px;
+ border:1px solid var(--border);
+ border-radius:13px;
+ background:linear-gradient(145deg,#171717,#0d0d0d);
+ transition:.3s;
+ position:relative;
+ overflow:hidden;
 }
-.feature:hover{transform:translateY(-5px);border-color:#9b7bff66}
+.feature:before{
+ content:"";
+ position:absolute;
+ top:0;left:0;width:100%;height:2px;
+ background:var(--gradient);
+ opacity:0;
+ transition:.3s;
+}
+.feature:hover{
+ transform:translateY(-6px);
+ border-color:#ff790066;
+}
+.feature:hover:before{opacity:1}
 .feature-icon{
-  width:43px;height:43px;border-radius:11px;
-  display:grid;place-items:center;font-size:19px;
-  background:#9b7bff18;color:#b9a5ff;
+ width:44px;height:44px;
+ display:grid;place-items:center;
+ border-radius:10px;
+ background:#ff790019;
+ color:#ff9b35;
+ font-size:20px;
 }
-.feature h3{font-size:16px;margin:22px 0 9px}
-.feature p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+.feature h3{font-size:17px;margin:22px 0 10px}
+.feature p{
+ color:var(--muted);
+ font-size:12px;line-height:1.9;
+}
 
 /* SHOWCASE */
+
 .showcase{
-  display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:55px;
+ align-items:center;
 }
-.showcase h2{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-2px}
-.showcase p{color:var(--muted);font-size:14px;line-height:1.9}
+.showcase h2{
+ font-size:clamp(34px,5vw,49px);
+ line-height:1.13;
+ letter-spacing:-2px;
+ margin:16px 0;
+}
+.showcase p{
+ color:var(--muted);
+ font-size:14px;line-height:2;
+ margin-bottom:25px;
+}
 .showcase-art{
-  min-height:300px;border:1px solid var(--border);border-radius:15px;
-  background:radial-gradient(circle at 50% 40%,#7050e833,transparent 55%),#11131b;
-  display:grid;place-items:center;position:relative;overflow:hidden;
+ min-height:360px;
+ border:1px solid #ff790044;
+ border-radius:15px;
+ position:relative;
+ overflow:hidden;
+ background:
+ linear-gradient(0deg,#090909b0,transparent),
+ url("https://images3.alphacoders.com/138/1385345.png")
+ center/cover no-repeat;
+ display:flex;align-items:center;justify-content:center;
 }
-.orb{
-  width:150px;height:150px;border-radius:35px;
-  transform:rotate(-12deg);
-  display:grid;place-items:center;font-size:65px;
-  background:linear-gradient(145deg,#b49aff,#6544d9);
-  box-shadow:0 0 80px #8b65ff55;
+.showcase-art:after{
+ content:"";
+ position:absolute;inset:0;
+ background:radial-gradient(circle,#ff790022,transparent 65%);
 }
-.art-caption{position:absolute;bottom:20px;color:#85899a;font-size:10px;letter-spacing:2px}
+.art-title{
+ position:relative;z-index:1;
+ font-size:36px;font-weight:800;
+ letter-spacing:5px;
+ text-shadow:0 0 35px #ff790099;
+}
+.art-caption{
+ position:absolute;z-index:2;
+ bottom:20px;left:20px;
+ color:#ffffffaa;
+ font-size:10px;letter-spacing:2px;
+}
+
+/* IMAGE GALLERY */
+
+.gallery{
+ display:grid;
+ grid-template-columns:1.3fr 1fr;
+ gap:16px;
+}
+.gallery-item{
+ height:260px;
+ border:1px solid var(--border);
+ border-radius:12px;
+ overflow:hidden;
+ background:#151515;
+}
+.gallery-item img{
+ width:100%;height:100%;
+ object-fit:cover;
+ transition:.5s;
+}
+.gallery-item:hover img{transform:scale(1.05)}
 
 /* DOWNLOAD */
-.download-section{padding:80px 0 110px}
+
+.download-section{padding:90px 0 110px}
 .download-box{
-  text-align:center;padding:65px 25px;border:1px solid #a68cff40;
-  border-radius:18px;position:relative;overflow:hidden;
-  background:radial-gradient(ellipse at 50% 0%,#8d68ff24,transparent 65%),#11131b;
+ padding:75px 25px;
+ text-align:center;
+ border:1px solid #ff790055;
+ border-radius:17px;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 0%,#ff790029,transparent 65%),
+ #111111;
 }
-.download-box h2{font-size:clamp(34px,5vw,52px);letter-spacing:-2px;margin:15px 0}
-.download-box p{color:var(--muted);font-size:13px;margin-bottom:27px}
-.download-meta{margin-top:18px;color:#74798a;font-size:10px}
+.download-box h2{
+ font-size:clamp(35px,5vw,54px);
+ letter-spacing:-2px;
+ margin:18px 0;
+}
+.download-box p{
+ color:var(--muted);
+ font-size:13px;
+ margin-bottom:28px;
+}
+.download-meta{
+ margin-top:19px;
+ font-size:10px;color:#777;
+}
 
 /* FOOTER */
-footer{border-top:1px solid var(--border);padding:30px 0}
-.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.footer-copy{font-size:10px;color:#6e7280}
-.footer-links{display:flex;gap:22px}
-.footer-links a{font-size:11px;color:#858999}
-.footer-links a:hover{color:white}
 
-.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
-.reveal.visible{opacity:1;transform:translateY(0)}
+footer{
+ border-top:1px solid var(--border);
+ padding:32px 0;
+}
+.footer-inner{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:20px;flex-wrap:wrap;
+}
+.footer-copy{font-size:10px;color:#777}
+.footer-links{display:flex;gap:22px}
+.footer-links a{font-size:11px;color:#888}
+.footer-links a:hover{color:#ff9b42}
+
+/* ANIMATION */
+
+.reveal{
+ opacity:0;
+ transform:translateY(25px);
+ transition:opacity .7s,transform .7s;
+}
+.reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* RESPONSIVE */
 
 @media(max-width:800px){
-  .nav-links{
-    display:none;position:absolute;top:76px;left:0;right:0;
-    padding:20px;background:#101219;border-bottom:1px solid var(--border);
-    flex-direction:column;gap:20px;
-  }
-  .nav-links.open{display:flex}
-  .menu-btn{display:block}
-  .nav-actions .btn{display:none}
-  .features{grid-template-columns:1fr 1fr}
-  .showcase{grid-template-columns:1fr;gap:25px}
+ .nav-links{
+  display:none;
+  position:absolute;top:76px;
+  left:0;right:0;
+  padding:25px;
+  background:#101010;
+  border-bottom:1px solid var(--border);
+  flex-direction:column;gap:22px;
+ }
+ .nav-links.open{display:flex}
+ .menu-btn{display:block}
+ .nav-actions .btn{display:none}
+ .features{grid-template-columns:1fr 1fr}
+ .showcase{grid-template-columns:1fr;gap:30px}
+ .hero-image{height:300px}
 }
 @media(max-width:550px){
-  .container{width:min(100% - 30px,1160px)}
-  .hero{min-height:570px;padding-top:65px}
-  h1{letter-spacing:-3px}
-  .hero p{font-size:14px}
-  .app-body{grid-template-columns:1fr}
-  .sidebar{display:none}
-  .main-preview{padding:17px}
-  .preview-stats{grid-template-columns:1fr 1fr}
-  .features{grid-template-columns:1fr}
-  .section{padding:70px 0}
-  .download-box{padding:45px 18px}
-  .footer-inner{justify-content:center;text-align:center}
+ .container{width:calc(100% - 30px)}
+ .hero{padding-top:65px;min-height:570px}
+ h1{letter-spacing:-3px}
+ .hero p{font-size:14px}
+ .hero-image{height:230px;margin-top:45px}
+ .features{grid-template-columns:1fr}
+ .section{padding:70px 0}
+ .gallery{grid-template-columns:1fr}
+ .gallery-item{height:220px}
+ .download-box{padding:50px 18px}
+ .footer-inner{justify-content:center;text-align:center}
 }
 </style>
 </head>
 
 <body>
+
 <div class="glow"></div>
 
 <header>
-  <div class="container nav">
-    <a class="logo" href="#home">
-      <span class="logo-mark">✦</span>
-      <span>IMPERIAL</span>
-    </a>
+ <div class="container nav">
 
-    <nav class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#launcher">The Launcher</a>
-      <a href="#features">Features</a>
-      <a href="#download">Download</a>
-    </nav>
+  <a class="logo" href="#home">
+   <span class="logo-mark">I</span>
+   <span>IMPERIAL</span>
+  </a>
 
-    <div class="nav-actions">
-      <a class="btn btn-primary" href="#download">Get Imperial ↗</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-    </div>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Home</a>
+   <a href="#launcher">Launcher</a>
+   <a href="#features">Features</a>
+   <a href="#gallery">Gallery</a>
+   <a href="#download">Download</a>
+  </nav>
+
+  <div class="nav-actions">
+   <a class="btn btn-primary" href="#download">Download Now</a>
+   <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
   </div>
+
+ </div>
 </header>
 
 <main>
+
+<!-- HERO -->
+
 <section class="hero" id="home">
-  <div class="container hero-content reveal">
-    <div class="eyebrow"><span class="dot"></span> THE NEXT WAY TO PLAY</div>
-    <h1>Discover a better<br><span class="gradient-text">Minecraft experience.</span></h1>
-    <p>
-      Meet Imperial Launcher. A clean, modern and simple way
-      to start your Minecraft journey.
-    </p>
-    <div class="hero-buttons">
-      <a class="btn btn-primary" href="#download">↓ &nbsp; Download for Windows</a>
-      <a class="btn btn-secondary" href="#launcher">Explore Imperial &nbsp; ↗</a>
-    </div>
-    <div class="hero-note">FOR WINDOWS 10 / 11 &nbsp; • &nbsp; VERSION 2.8.0</div>
+ <div class="container hero-content reveal">
+
+  <div class="eyebrow">
+   <span class="dot"></span>
+   THE NEXT GENERATION OF MINECRAFT
   </div>
+
+  <h1>
+   A new era of<br>
+   <span class="gradient-text">Minecraft.</span>
+  </h1>
+
+  <p>
+   Experience Minecraft in a whole new way.
+   Discover a modern launcher built around simplicity,
+   performance and your gaming experience.
+  </p>
+
+  <div class="hero-buttons">
+   <a class="btn btn-primary" href="#download">
+    Download Imperial
+   </a>
+   <a class="btn btn-secondary" href="#features">
+    Explore Features
+   </a>
+  </div>
+
+  <div class="hero-note">
+   WINDOWS 10 / 11 &nbsp; • &nbsp; VERSION 2.8.0
+  </div>
+
+  <div class="hero-image">
+   <div class="hero-image-label">
+    IMPERIAL LAUNCHER — YOUR NEXT ADVENTURE
+   </div>
+  </div>
+
+ </div>
 </section>
 
-<section class="preview-wrap" id="launcher">
-  <div class="container reveal">
-    <div class="app-window">
-      <div class="window-bar">
-        <span class="window-dot"></span>
-        <span class="window-dot"></span>
-        <span class="window-dot"></span>
-        <span class="window-title">IMPERIAL LAUNCHER</span>
-      </div>
-      <div class="app-body">
-        <aside class="sidebar">
-          <div class="side-logo">✦ IMPERIAL</div>
-          <div class="side-item active">⌂ &nbsp; Home</div>
-          <div class="side-item">▦ &nbsp; Library</div>
-          <div class="side-item">⚙ &nbsp; Settings</div>
-          <div class="side-item">◉ &nbsp; Account</div>
-        </aside>
-        <div class="main-preview">
-          <div class="preview-heading">
-            <h3>Welcome back.</h3>
-            <span class="preview-label">YOUR GAME SPACE</span>
-          </div>
-          <div class="game-card">
-            <div class="game-tag">YOUR NEXT ADVENTURE</div>
-            <h2>Minecraft</h2>
-            <p>Ready when you are.</p>
-            <span class="play-button">▶ &nbsp; PLAY</span>
-          </div>
-          <div class="preview-stats">
-            <div class="stat"><small>PLATFORM</small><strong>Windows</strong></div>
-            <div class="stat"><small>LAUNCHER</small><strong>Imperial</strong></div>
-            <div class="stat"><small>EXPERIENCE</small><strong>Yours.</strong></div>
-          </div>
-        </div>
-      </div>
-    </div>
+<!-- LAUNCHER -->
+
+<section class="section" id="launcher">
+ <div class="container showcase">
+
+  <div class="reveal">
+   <div class="kicker">THE IMPERIAL EXPERIENCE</div>
+
+   <h2>
+    Your Minecraft.<br>
+    <span class="gradient-text">Your world.</span>
+   </h2>
+
+   <p>
+    Discover a cleaner and more focused way to launch
+    Minecraft. Imperial brings your game experience
+    together in one modern interface.
+   </p>
+
+   <a class="btn btn-primary" href="#download">
+    Get Imperial
+   </a>
   </div>
+
+  <div class="showcase-art reveal">
+   <div class="art-title">IMPERIAL</div>
+   <div class="art-caption">BUILT FOR YOUR ADVENTURE</div>
+  </div>
+
+ </div>
 </section>
+
+<!-- FEATURES -->
 
 <section class="section" id="features">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="kicker">WHY IMPERIAL</div>
-      <h2>Everything starts here.</h2>
-      <p>A launcher experience focused on simplicity, clarity and getting you into the game.</p>
-    </div>
+ <div class="container">
 
-    <div class="features">
-      <article class="feature reveal">
-        <div class="feature-icon">✦</div>
-        <h3>Clean Experience</h3>
-        <p>A modern interface designed to keep your launcher simple and easy to navigate.</p>
-      </article>
-      <article class="feature reveal">
-        <div class="feature-icon">⚡</div>
-        <h3>Quick Access</h3>
-        <p>Keep your Minecraft launch experience straightforward and within reach.</p>
-      </article>
-      <article class="feature reveal">
-        <div class="feature-icon">◈</div>
-        <h3>Made for Windows</h3>
-        <p>Imperial Launcher is available for Windows 10 and Windows 11.</p>
-      </article>
-    </div>
+  <div class="section-head reveal">
+   <div class="kicker">WHY IMPERIAL</div>
+   <h2>Built for your experience.</h2>
+   <p>
+    A modern design and a straightforward experience
+    to make starting Minecraft feel better.
+   </p>
   </div>
+
+  <div class="features">
+
+   <article class="feature reveal">
+    <div class="feature-icon">I</div>
+    <h3>Modern Interface</h3>
+    <p>
+     A clean and carefully designed interface
+     with a distinctive Imperial identity.
+    </p>
+   </article>
+
+   <article class="feature reveal">
+    <div class="feature-icon">01</div>
+    <h3>Easy to Use</h3>
+    <p>
+     Find what you need quickly with a simple
+     and organized launcher experience.
+    </p>
+   </article>
+
+   <article class="feature reveal">
+    <div class="feature-icon">02</div>
+    <h3>Windows Support</h3>
+    <p>
+     Designed for Windows 10 and Windows 11.
+    </p>
+   </article>
+
+   <article class="feature reveal">
+    <div class="feature-icon">03</div>
+    <h3>Your Game Library</h3>
+    <p>
+     Keep your Minecraft experience organized
+     in one convenient place.
+    </p>
+   </article>
+
+   <article class="feature reveal">
+    <div class="feature-icon">04</div>
+    <h3>Distinctive Style</h3>
+    <p>
+     Dark surfaces, orange gradients and
+     a unique visual identity.
+    </p>
+   </article>
+
+   <article class="feature reveal">
+    <div class="feature-icon">05</div>
+    <h3>Made for Players</h3>
+    <p>
+     A launcher experience designed around
+     what matters: getting into your game.
+    </p>
+   </article>
+
+  </div>
+ </div>
 </section>
 
-<section class="section">
-  <div class="container showcase">
-    <div class="reveal">
-      <div class="kicker">YOUR GAME. YOUR WAY.</div>
-      <h2>A fresh start<br><span class="gradient-text">for every adventure.</span></h2>
-      <p>
-        Your Minecraft journey deserves a launcher that feels right.
-        Imperial brings a focused, modern look to the way you start playing.
-      </p>
-      <a class="btn btn-secondary" href="#download">Get started ↗</a>
-    </div>
-    <div class="showcase-art reveal">
-      <div class="orb">✦</div>
-      <div class="art-caption">THE IMPERIAL EXPERIENCE</div>
-    </div>
+<!-- GALLERY -->
+
+<section class="section" id="gallery">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <div class="kicker">VISUAL EXPERIENCE</div>
+   <h2>Enter the world of Imperial.</h2>
+   <p>
+    A bold visual direction inspired by the
+    atmosphere of Minecraft.
+   </p>
   </div>
+
+  <div class="gallery">
+   <div class="gallery-item reveal">
+    <img
+     src="https://images3.alphacoders.com/138/1385345.png"
+     alt="Minecraft inspired landscape"
+     loading="lazy">
+   </div>
+
+   <div class="gallery-item reveal">
+    <img
+     src="https://images.alphacoders.com/132/1325721.png"
+     alt="Minecraft environment"
+     loading="lazy">
+   </div>
+  </div>
+
+ </div>
 </section>
+
+<!-- DOWNLOAD -->
 
 <section class="download-section" id="download">
-  <div class="container">
-    <div class="download-box reveal">
-      <div class="kicker">READY TO BEGIN?</div>
-      <h2>Enter the <span class="gradient-text">Imperial era.</span></h2>
-      <p>Download Imperial Launcher for Windows and start your next adventure.</p>
-      <a class="btn btn-primary" target="_blank" rel="noopener"
-         href="https://github.com/resurect63/ImperialLauncher-Downloads/releases/tag/v2.8.0">
-         ↓ &nbsp; Download Imperial
-      </a>
-      <div class="download-meta">Windows 10 / 11 &nbsp; • &nbsp; Version 2.8.0</div>
-    </div>
+ <div class="container">
+
+  <div class="download-box reveal">
+
+   <div class="kicker">READY TO BEGIN?</div>
+
+   <h2>
+    Enter the <span class="gradient-text">Imperial era.</span>
+   </h2>
+
+   <p>
+    Your next Minecraft adventure starts here.
+    Download Imperial Launcher for Windows.
+   </p>
+
+   <a
+    class="btn btn-primary"
+    href="https://github.com/resurect63/ImperialLauncher-Downloads/releases/tag/v2.8.0"
+    target="_blank"
+    rel="noopener">
+    Download for Windows
+   </a>
+
+   <div class="download-meta">
+    WINDOWS 10 / 11 &nbsp; • &nbsp; VERSION 2.8.0
+   </div>
+
   </div>
+
+ </div>
 </section>
+
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-  <div class="container footer-inner">
-    <a class="logo" href="#home">
-      <span class="logo-mark">✦</span><span>IMPERIAL</span>
-    </a>
-    <div class="footer-copy">© 2026 IMPERIAL LAUNCHER. ALL RIGHTS RESERVED.</div>
-    <div class="footer-links">
-      <a href="#home">Home</a>
-      <a href="#features">Features</a>
-      <a href="https://github.com/resurect63/ImperialLauncher" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
+ <div class="container footer-inner">
+
+  <a class="logo" href="#home">
+   <span class="logo-mark">I</span>
+   <span>IMPERIAL</span>
+  </a>
+
+  <div class="footer-copy">
+   © 2026 IMPERIAL LAUNCHER. ALL RIGHTS RESERVED.
   </div>
+
+  <div class="footer-links">
+   <a href="#home">Home</a>
+   <a href="#features">Features</a>
+   <a href="https://github.com/resurect63/ImperialLauncher"
+      target="_blank" rel="noopener">GitHub</a>
+  </div>
+
+ </div>
 </footer>
 
 <script>
@@ -413,23 +695,28 @@ const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
+ navLinks.classList.toggle("open");
 });
 
 navLinks.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => navLinks.classList.remove("open"));
+ link.addEventListener("click", () => {
+  navLinks.classList.remove("open");
+ });
 });
 
 const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, {threshold:0.12});
+ entries.forEach(entry => {
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:0.12});
 
-document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+document.querySelectorAll(".reveal").forEach(element => {
+ observer.observe(element);
+});
 </script>
+
 </body>
 </html>
