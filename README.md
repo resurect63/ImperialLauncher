@@ -1,126 +1,65 @@
 
 <div align="center">
 
-# IMPERIAL LAUNCHER
+<img src="assets/images/logo-imperial.png" width="150" alt="Imperial Launcher Logo">
 
-### A NEW WAY TO EXPERIENCE MINECRAFT.
+# Imperial Launcher
 
-Your game. Your world. Your experience.
+**A Better Way to Play Minecraft.**
 
-<br>
+A modern Minecraft Java Launcher designed for performance, simplicity, and a smoother gaming experience.
 
-<img src="assets/images/imperial-logo.png" width="320" alt="Imperial Launcher">
+[![Version](https://img.shields.io/badge/version-2.8-8b7cf6?style=for-the-badge)](https://github.com/resurect63/Imperial-Launcher/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows-5b9dff?style=for-the-badge)](#)
+[![Status](https://img.shields.io/badge/status-active-42c994?style=for-the-badge)](#)
 
-<br>
-
-![Version](https://img.shields.io/badge/VERSION-2.8.0-orange?style=for-the-badge)
-![Next Update](https://img.shields.io/badge/NEXT_UPDATE-2.9.0-555555?style=for-the-badge)
-![Status](https://img.shields.io/badge/STATUS-ACTIVE-success?style=for-the-badge)
-
-<br>
-
-# 2.9.0 — COMING SOON
-
-### A MAJOR UPDATE IS ON THE WAY.
-
-A bigger evolution. A better experience.  
-Something new is coming to Imperial Launcher.
-
-<br>
-
-[DOWNLOAD LAUNCHER](https://github.com/resurect63/ImperialLauncher-Downloads/releases/tag/v2.8.0)
-·
-[VIEW REPOSITORY](https://github.com/resurect63/ImperialLauncher)
+[Download](https://github.com/resurect63/Imperial-Launcher/releases) · [Features](#features) · [Report an Issue](https://github.com/resurect63/Imperial-Launcher/issues)
 
 </div>
 
 ---
 
-## ABOUT IMPERIAL
+## ✦ Features
 
-Imperial Launcher is a Minecraft Java launcher built around flexibility, customization and a clean gaming experience.
+- **Multiple Loaders** — Forge, Fabric and OptiFine support.
+- **Mod Management** — Manage your mods, resource packs and shaders.
+- **Instance Manager** — Keep your Minecraft installations organized.
+- **Offline Accounts** — Play using offline accounts.
+- **Custom Themes** — Personalize your launcher with themes and backgrounds.
+- **Crash Analyzer** — View logs and understand game crashes.
+- **Playtime Tracking** — Keep track of your gaming time.
 
-Our goal is simple: bring the tools you need into one place and make launching Minecraft easier.
+## ❄ Download
 
-## FEATURES
-
-| FEATURE | DESCRIPTION |
+| Version | Status |
 |:---|:---|
-| Game Versions | Manage Minecraft versions |
-| Forge & Fabric | Mod loader support |
-| OptiFine | Graphics customization support |
-| Mods Manager | Organize your mods |
-| Resource Packs | Manage resource packs |
-| Shaders | Organize shader files |
-| Instance Manager | Manage game installations |
-| Crash Analyzer | Investigate launch problems |
-| Log Viewer | Access game logs |
-| Customization | Personalize your launcher |
+| **v2.8** | Available on GitHub Releases |
+| **v2.9** | Coming Soon |
 
----
+Get the latest available version from the [Releases Page](https://github.com/resurect63/Imperial-Launcher/releases).
 
-## THE NEXT CHAPTER
+## ✦ Roadmap
 
-<div align="center">
+- [x] Core launcher experience
+- [x] Minecraft loader support
+- [x] Mod and resource pack management
+- [ ] Further performance improvements
+- [ ] More customization options
+- [ ] New features in v2.9
 
-# IMPERIAL 2.9.0
+## 🛠 Support
 
-![Coming Soon](https://img.shields.io/badge/RELEASE-COMING_SOON-ff8617?style=for-the-badge)
+Found a bug or have an idea?
 
-**THIS IS MORE THAN A REGULAR UPDATE.**
-
-Imperial Launcher 2.9.0 is planned as a major update.
-
-We're working on improvements, new possibilities and a more refined launcher experience.
-
-**Stay tuned. The next chapter is coming.**
-
-</div>
-
----
-
-## ROADMAP
-
-- [x] Version 2.8.0
-- [ ] Version 2.9.0
-- [ ] Major launcher improvements
-- [ ] New features and refinements
-- [ ] Further customization improvements
-
----
-
-## DOWNLOADS
-
-<div align="center">
-
-### CURRENT RELEASE
-
-# VERSION 2.8.0
-
-[![Download](https://img.shields.io/badge/DOWNLOAD-IMPERIAL_LAUNCHER-ff8617?style=for-the-badge)](https://github.com/resurect63/ImperialLauncher-Downloads/releases/tag/v2.8.0)
-
-</div>
-
----
-
-## PROJECT LINKS
-
-- [GitHub Repository](https://github.com/resurect63/ImperialLauncher)
-- [All Releases](https://github.com/resurect63/ImperialLauncher-Downloads/releases)
-- [Developer — Resurect](https://github.com/resurect63)
+- [Open an Issue](https://github.com/resurect63/Imperial-Launcher/issues)
+- [View Source Code](https://github.com/resurect63/Imperial-Launcher)
 
 ---
 
 <div align="center">
 
-# IMPERIAL
+**POWERED BY PKDEV**
 
-**BUILT FOR YOUR NEXT ADVENTURE.**
-
-*The next chapter begins with 2.9.0.*
-
-<br>
-
-© 2026 Imperial Launcher. All rights reserved.
+*Made for Minecraft. Built for players.*
 
 </div>
